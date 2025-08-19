@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Library - Management System</title>
+    <link rel="stylesheet" href="/./serve.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+<!-- Login Page -->
+<div id="loginPage" class="page">
+    <nav>
+        <div class="container nav-container">
+            <a href="#" class="logo">Cozy Library</a>
+        </div>
+    </nav>
+    <div class="auth-container">
+        <div class="auth-card card fade-in">
+            <h2>Welcome Back! 📖</h2>
+            <form action="#" th:action="@{/api/auth/login}" method="post">
+                <div class="input-group">
+                    <label for="logUsername">Username</label>
+                    <input type="text" id="logUsername" name="username" required>
+                </div>
+                <div class="input-group">
+                    <label for="logPassword">Password</label>
+                    <input type="password" id="logPassword" name="password" required>
+                </div>
+                <!--/*@thymesVar id="content" type=""*/-->
+                <div id="login-error" style="color: red;" th:if="${content}">
+                    <p th:text="${content}"></p>
+                </div>
+                <br>
+                <button type="submit"  class="btn">Login</button>
+            </form>
+            <div class="auth-switch">
+                Don't have an account? <a href="#" onclick="showPage('registerPage')">Register here</a>
+            </div>
+            <div class="auth-switch">
+                <h4>
+                    Or sign-in with your Google account
+                </h4>
+            </div>
+            <br>
+            <div id="g_id_onload"
+                 data-client_id="738131770642-ljhubq79oikgl4uc8961jjaj4n8j8de2.apps.googleusercontent.com"
+                 data-login_uri="http://localhost:3060/api/auth/google"
+                 data-auto_prompt="false">
+            </div>
+            <div class="g_id_signin" data-type="standard"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Register Page -->
+<div id="registerPage" class="page" style="display: none;">
+    <nav>
+        <div class="container nav-container">
+            <a href="#" class="logo">Cozy Library</a>
+        </div>
+    </nav>
+    <div class="auth-container">
+        <div class="auth-card card fade-in">
+            <h2>Join Our Library! 🌟</h2>
+            <form action="#" id = "regForm" th:action="@{/api/auth/register}" method="post">
+                <div class="input-group">
+                    <label for="regUsername">Username</label>
+                    <input type="text" id="regUsername" name="username" required>
+                    <p id="errorMsgUsername" style="color: red; display: none;"></p>
+                </div>
+                <div class="input-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" name="password" required>
+                </div>
+                <div class="input-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                </div>
+                <p id="errorMsgPassword" style="color: red; display: none;"></p>
+                <button type="submit" onclick="validateRegForm(event)" class="btn">Register</button>
+            </form>
+            <div class="auth-switch">
+                Already have an account? <a href="#" onclick="showPage('loginPage')">Login here</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Page Navigation
+    function showPage(pageId) {
+        const pages = document.querySelectorAll('.page');
+        pages.forEach(page => page.style.display = 'none');
+        document.getElementById(pageId).style.display = 'block';
+
+        // Add fade-in animation
+        const elements = document.querySelectorAll('.fade-in');
+        elements.forEach(el => {
+            el.style.animation = 'none';
+            setTimeout(() => el.style.animation = '', 10);
+        });
+    }
+
+    // Form validation for registration
+    document.addEventListener('DOMContentLoaded', function() {
+        const registerForm = document.querySelector('#registerPage form');
+        if (registerForm) {
+            registerForm.addEventListener('submit', function(e) {
+                const password = document.getElementById('regPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+
+                if (password !== confirmPassword) {
+                    e.preventDefault();
+                    alert('Passwords do not match!');
+                }
+            });
+        }
+    });
+
+    async function validateRegForm(event) {
+        event.preventDefault();
+
+        const form = document.getElementById("regForm");
+        const username = document.getElementById("regUsername").value;
+        const password = document.getElementById("regPassword").value;
+        const confirm = document.getElementById("confirmPassword").value;
+        const error_username = document.getElementById("errorMsgUsername");
+        const error_password = document.getElementById("errorMsgPassword")
+
+        if (password !== confirm) {
+            error_password.textContent = "Passwords do not match!";
+            error_password.style.display = "block";
+            return false; // prevent form submission
+        }
+
+        try {
+            const res = await fetch(`/api/auth/username-available?username=${encodeURIComponent(username)}`);
+            const text = await res.text();
+            const isAvailable = text.trim();
+
+            console.log("Raw response from server:", isAvailable);
+
+            if (isAvailable === "false") {
+                error_username.textContent = "Username is already taken.";
+                error_username.style.display = "block";
+                error_username.style.color = "red";
+                return false;
+            } else {
+                error_username.textContent = "Username is available.";
+                error_username.style.color = "green";
+                error_username.style.display = "block";
+                form.submit();
+            }
+        } catch (e) {
+            console.error("Failed to check username availability", e);
+            return false;
+        }
+
+        return false;
+    }
+
+</script>
+

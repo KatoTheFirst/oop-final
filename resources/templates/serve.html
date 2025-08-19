@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Library - Management System</title>
+    <link rel="stylesheet" href="../static/serve.css">
+</head>
+<body>
+<!-- Login Page -->
+<div id="loginPage" class="page">
+    <nav>
+        <div class="container nav-container">
+            <a href="#" class="logo">Cozy Library</a>
+        </div>
+    </nav>
+    <div class="auth-container">
+        <div class="auth-card card fade-in">
+            <h2>Welcome Back! 📖</h2>
+            <form action="#" th:action="@{/login}" method="post">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="btn">Login</button>
+            </form>
+            <div class="auth-switch">
+                Don't have an account? <a href="#" onclick="showPage('registerPage')">Register here</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Register Page -->
+<div id="registerPage" class="page" style="display: none;">
+    <nav>
+        <div class="container nav-container">
+            <a href="#" class="logo">Cozy Library</a>
+        </div>
+    </nav>
+    <div class="auth-container">
+        <div class="auth-card card fade-in">
+            <h2>Join Our Library! 🌟</h2>
+            <form action="#" th:action="@{/register}" method="post">
+                <div class="input-group">
+                    <label for="regUsername">Username</label>
+                    <input type="text" id="regUsername" name="username" required>
+                </div>
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="input-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" name="password" required>
+                </div>
+                <div class="input-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                </div>
+                <button type="submit" class="btn">Register</button>
+            </form>
+            <div class="auth-switch">
+                Already have an account? <a href="#" onclick="showPage('loginPage')">Login here</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- User Dashboard -->
+<div id="userDashboard" class="page" style="display: none;">
+    <nav>
+        <div class="container nav-container">
+            <a href="#" class="logo">Cozy Library</a>
+            <div class="nav-links">
+                <a href="#" onclick="showUserSection('browse')">Browse</a>
+                <a href="#" onclick="showUserSection('myBooks')">My Books</a>
+                <a href="#" onclick="showUserSection('profile')">Profile</a>
+                <a href="#" onclick="showPage('loginPage')">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container dashboard">
+        <!-- Browse Section -->
+        <div id="browseSection" class="user-section">
+            <div class="dashboard-header">
+                <h1>Browse Our Collection</h1>
+                <p>Discover your next favorite book</p>
+            </div>
+
+            <div class="card" style="margin-bottom: 30px;">
+                <div class="input-group">
+                    <input type="text" placeholder="Search for books, authors, or genres..." style="padding-right: 120px;">
+                    <button class="btn" style="position: absolute; right: 30px; top: 50%; transform: translateY(-50%);">Search</button>
+                </div>
+            </div>
+
+            <div class="book-grid">
+                <div class="book-card fade-in">
+                    <div class="book-cover">📚</div>
+                    <div class="book-info">
+                        <h3>The Great Adventure</h3>
+                        <p><strong>Author:</strong> Jane Smith</p>
+                        <p><strong>Genre:</strong> Fiction</p>
+                        <p><strong>Available:</strong> 3 copies</p>
+                        <div class="book-actions">
+                            <button class="btn btn-small" onclick="borrowBook()">Borrow</button>
+                            <button class="btn btn-secondary btn-small">Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="book-card fade-in">
+                    <div class="book-cover">📖</div>
+                    <div class="book-info">
+                        <h3>Mystery of the Past</h3>
+                        <p><strong>Author:</strong> John Doe</p>
+                        <p><strong>Genre:</strong> Mystery</p>
+                        <p><strong>Available:</strong> 1 copy</p>
+                        <div class="book-actions">
+                            <button class="btn btn-small" onclick="borrowBook()">Borrow</button>
+                            <button class="btn btn-secondary btn-small">Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="book-card fade-in">
+                    <div class="book-cover">📔</div>
+                    <div class="book-info">
+                        <h3>Science Today</h3>
+                        <p><strong>Author:</strong> Dr. Brown</p>
+                        <p><strong>Genre:</strong> Science</p>
+                        <p><strong>Available:</strong> 5 copies</p>
+                        <div class="book-actions">
+                            <button class="btn btn-small" onclick="borrowBook()">Borrow</button>
+                            <button class="btn btn-secondary btn-small">Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Books Section -->
+        <div id="myBooksSection" class="user-section" style="display: none;">
+            <div class="dashboard-header">
+                <h1>My Books</h1>
+                <p>Your current and past borrowings</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Currently Borrowed</h3>
+                    <div class="number">3</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Books Read</h3>
+                    <div class="number">27</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Overdue</h3>
+                    <div class="number" style="color: var(--danger);">1</div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <h2 style="margin-bottom: 20px; color: var(--primary-color);">Current Borrowings</h2>
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Book Title</th>
+                        <th>Author</th>
+                        <th>Borrowed Date</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>The Great Adventure</td>
+                        <td>Jane Smith</td>
+                        <td>2025-07-15</td>
+                        <td>2025-07-29</td>
+                        <td><span style="color: var(--success);">On Time</span></td>
+                        <td><button class="btn btn-secondary">Return</button></td>
+                    </tr>
+                    <tr>
+                        <td>Mystery of the Past</td>
+                        <td>John Doe</td>
+                        <td>2025-07-10</td>
+                        <td>2025-07-24</td>
+                        <td><span style="color: var(--danger);">Overdue</span></td>
+                        <td><button class="btn btn-secondary">Return</button></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Profile Section -->
+        <div id="profileSection" class="user-section" style="display: none;">
+            <div class="dashboard-header">
+                <h1>My Profile</h1>
+                <p>Manage your account settings</p>
+            </div>
+
+            <div class="card" style="max-width: 600px;">
+                <form>
+                    <div class="input-group">
+                        <label>Username</label>
+                        <input type="text" value="johndoe" readonly style="background: var(--bg-primary);">
+                    </div>
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" value="john@example.com">
+                    </div>
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" value="John Doe">
+                    </div>
+                    <div class="input-group">
+                        <label>Phone</label>
+                        <input type="tel" value="+1234567890">
+                    </div>
+                    <div class="input-group">
+                        <label>Favorite Genres</label>
+                        <select multiple style="height: 100px;">
+                            <option selected>Fiction</option>
+                            <option selected>Mystery</option>
+                            <option>Science</option>
+                            <option>History</option>
+                            <option>Biography</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn">Update Profile</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Dashboard -->
+<div id="adminDashboard" class="page" style="display: none;">
+    <nav>
+        <div class="container nav-container">
+            <a href="#" class="logo">Cozy Library Admin</a>
+            <div class="nav-links">
+                <a href="#" onclick="showAdminSection('overview')">Overview</a>
+                <a href="#" onclick="showAdminSection('books')">Books</a>
+                <a href="#" onclick="showAdminSection('users')">Users</a>
+                <a href="#" onclick="showAdminSection('reports')">Reports</a>
+                <a href="#" onclick="showPage('loginPage')">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container dashboard">
+        <!-- Overview Section -->
+        <div id="overviewSection" class="admin-section">
+            <div class="dashboard-header">
+                <h1>Admin Dashboard</h1>
+                <p>Welcome back, Admin!</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Books</h3>
+                    <div class="number">1,247</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Active Users</h3>
+                    <div class="number">342</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Books Borrowed</h3>
+                    <div class="number">89</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Overdue Books</h3>
+                    <div class="number" style="color: var(--danger);">12</div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 30px;">
+                <h2 style="color: var(--primary-color); margin-bottom: 20px;">Recent Activities</h2>
+                <div style="max-height: 300px; overflow-y: auto;">
+                    <div style="padding: 15px; border-bottom: 1px solid var(--accent-color);">
+                        <strong>John Doe</strong> borrowed "The Great Adventure"
+                        <span style="float: right; color: var(--text-secondary);">2 hours ago</span>
+                    </div>
+                    <div style="padding: 15px; border-bottom: 1px solid var(--accent-color);">
+                        <strong>Jane Smith</strong> returned "Mystery Novel"
+                        <span style="float: right; color: var(--text-secondary);">3 hours ago</span>
+                    </div>
+                    <div style="padding: 15px; border-bottom: 1px solid var(--accent-color);">
+                        <strong>New Book Added:</strong> "Science Today" by Dr. Brown
+                        <span style="float: right; color: var(--text-secondary);">5 hours ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Books Management Section -->
+        <div id="booksSection" class="admin-section" style="display: none;">
+            <div class="dashboard-header">
+                <h1>Books Management</h1>
+                <button class="btn" onclick="showModal('addBookModal')">+ Add New Book</button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Genre</th>
+                        <th>Total Copies</th>
+                        <th>Available</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>#001</td>
+                        <td>The Great Adventure</td>
+                        <td>Jane Smith</td>
+                        <td>Fiction</td>
+                        <td>5</td>
+                        <td>3</td>
+                        <td>
+                            <button class="btn btn-secondary" style="margin-right: 10px;">Edit</button>
+                            <button class="btn btn-secondary" style="background: var(--danger); color: white;">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#002</td>
+                        <td>Mystery of the Past</td>
+                        <td>John Doe</td>
+                        <td>Mystery</td>
+                        <td>3</td>
+                        <td>1</td>
+                        <td>
+                            <button class="btn btn-secondary" style="margin-right: 10px;">Edit</button>
+                            <button class="btn btn-secondary" style="background: var(--danger); color: white;">Delete</button>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Users Management Section -->
+        <div id="usersSection" class="admin-section" style="display: none;">
+            <div class="dashboard-header">
+                <h1>Users Management</h1>
+                <button class="btn" onclick="showModal('addUserModal')">+ Add New User</button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Joined Date</th>
+                        <th>Books Borrowed</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>#U001</td>
+                        <td>johndoe</td>
+                        <td>john@example.com</td>
+                        <td>2025-01-15</td>
+                        <td>2</td>
+                        <td><span style="color: var(--success);">Active</span></td>
+                        <td>
+                            <button class="btn btn-secondary" style="margin-right: 10px;">View</button>
+                            <button class="btn btn-secondary">Suspend</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#U002</td>
+                        <td>janesmith</td>
+                        <td>jane@example.com</td>
+                        <td>2025-02-20</td>
+                        <td>0</td>
+                        <td><span style="color: var(--success);">Active</span></td>
+                        <td>
+                            <button class="btn btn-secondary" style="margin-right: 10px;">View</button>
+                            <button class="btn btn-secondary">Suspend</button>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Reports Section -->
+        <div id="reportsSection" class="admin-section" style="display: none;">
+            <div class="dashboard-header">
+                <h1>Reports & Analytics</h1>
+                <p>Library performance and insights</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Monthly Borrowings</h3>
+                    <div class="number">342</div>
+                    <p style="color: var(--success);">↑ 12% from last month</p>
+                </div>
+                <div class="stat-card">
+                    <h3>New Users This Month</h3>
+                    <div class="number">28</div>
+                    <p style="color: var(--success);">↑ 5% from last month</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Popular Genre</h3>
+                    <div class="number" style="font-size: 24px;">Fiction</div>
+                    <p>45% of all borrowings</p>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 30px;">
+                <h2 style="color: var(--primary-color); margin-bottom: 20px;">Most Borrowed Books</h2>
+                <ol style="line-height: 2;">
+                    <li>The Great Adventure - 23 times</li>
+                    <li>Mystery of the Past - 19 times</li>
+                    <li>Science Today - 17 times</li>
+                    <li>History Lessons - 15 times</li>
+                    <li>Modern Art - 12 times</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modals -->
+<!-- Add Book Modal -->
+<div id="addBookModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Add New Book</h2>
+            <span class="close-btn" onclick="closeModal('addBookModal')">&times;</span>
+        </div>
+        <form action="#" th:action="@{/admin/books/add}" method="post">
+            <div class="input-group">
+                <label for="bookTitle">Title</label>
+                <input type="text" id="bookTitle" name="title" required>
+            </div>
+            <div class="input-group">
+                <label for="bookAuthor">Author</label>
+                <input type="text" id="bookAuthor" name="author" required>
+            </div>
+            <div class="input-group">
+                <label for="bookISBN">ISBN</label>
+                <input type="text" id="bookISBN" name="isbn" required>
+            </div>
+            <div class="input-group">
+                <label for="bookGenre">Genre</label>
+                <select id="bookGenre" name="genre" required>
+                    <option value="">Select Genre</option>
+                    <option value="fiction">Fiction</option>
+                    <option value="mystery">Mystery</option>
+                    <option value="science">Science</option>
+                    <option value="history">History</option>
+                    <option value="biography">Biography</option>
+                    <option value="fantasy">Fantasy</option>
+                    <option value="romance">Romance</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label for="bookCopies">Number of Copies</label>
+                <input type="number" id="bookCopies" name="copies" min="1" required>
+            </div>
+            <div class="input-group">
+                <label for="bookDescription">Description</label>
+                <textarea id="bookDescription" name="description" rows="4"></textarea>
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('addBookModal')">Cancel</button>
+                <button type="submit" class="btn">Add Book</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Add User Modal -->
+<div id="addUserModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Add New User</h2>
+            <span class="close-btn" onclick="closeModal('addUserModal')">&times;</span>
+        </div>
+        <form action="#" th:action="@{/admin/users/add}" method="post">
+            <div class="input-group">
+                <label for="newUsername">Username</label>
+                <input type="text" id="newUsername" name="username" required>
+            </div>
+            <div class="input-group">
+                <label for="newEmail">Email</label>
+                <input type="email" id="newEmail" name="email" required>
+            </div>
+            <div class="input-group">
+                <label for="newPassword">Password</label>
+                <input type="password" id="newPassword" name="password" required>
+            </div>
+            <div class="input-group">
+                <label for="userRole">Role</label>
+                <select id="userRole" name="role" required>
+                    <option value="user">User</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('addUserModal')">Cancel</button>
+                <button type="submit" class="btn">Add User</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Borrow Confirmation Modal -->
+<div id="borrowModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Confirm Borrowing</h2>
+            <span class="close-btn" onclick="closeModal('borrowModal')">&times;</span>
+        </div>
+        <p style="margin-bottom: 20px;">Are you sure you want to borrow this book?</p>
+        <div class="card" style="background: var(--bg-secondary); margin-bottom: 20px;">
+            <h3 style="color: var(--primary-color);">Book Details</h3>
+            <p><strong>Title:</strong> <span id="borrowBookTitle">The Great Adventure</span></p>
+            <p><strong>Author:</strong> <span id="borrowBookAuthor">Jane Smith</span></p>
+            <p><strong>Return Date:</strong> <span id="borrowReturnDate">August 11, 2025</span></p>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+            <button class="btn btn-secondary" onclick="closeModal('borrowModal')">Cancel</button>
+            <button class="btn" onclick="confirmBorrow()">Confirm Borrow</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Page Navigation
+    function showPage(pageId) {
+        const pages = document.querySelectorAll('.page');
+        pages.forEach(page => page.style.display = 'none');
+        document.getElementById(pageId).style.display = 'block';
+
+        // Add fade-in animation
+        const elements = document.querySelectorAll('.fade-in');
+        elements.forEach(el => {
+            el.style.animation = 'none';
+            setTimeout(() => el.style.animation = '', 10);
+        });
+    }
+
+    // User Section Navigation
+    function showUserSection(sectionName) {
+        const sections = document.querySelectorAll('.user-section');
+        sections.forEach(section => section.style.display = 'none');
+        document.getElementById(sectionName + 'Section').style.display = 'block';
+    }
+
+    // Admin Section Navigation
+    function showAdminSection(sectionName) {
+        const sections = document.querySelectorAll('.admin-section');
+        sections.forEach(section => section.style.display = 'none');
+        document.getElementById(sectionName + 'Section').style.display = 'block';
+    }
+
+    // Modal Functions
+    function showModal(modalId) {
+        document.getElementById(modalId).classList.add('active');
+    }
+
+    function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove('active');
+    }
+
+    // Borrow Book Function
+    function borrowBook() {
+        // Calculate return date (2 weeks from now)
+        const returnDate = new Date();
+        returnDate.setDate(returnDate.getDate() + 14);
+        const formattedDate = returnDate.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+
+        document.getElementById('borrowReturnDate').textContent = formattedDate;
+        showModal('borrowModal');
+    }
+
+    function confirmBorrow() {
+        closeModal('borrowModal');
+        alert('Book borrowed successfully! Please return by the due date.');
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal')) {
+            event.target.classList.remove('active');
+        }
+    }
+
+    // Form validation for registration
+    document.addEventListener('DOMContentLoaded', function() {
+        const registerForm = document.querySelector('#registerPage form');
+        if (registerForm) {
+            registerForm.addEventListener('submit', function(e) {
+                const password = document.getElementById('regPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+
+                if (password !== confirmPassword) {
+                    e.preventDefault();
+                    alert('Passwords do not match!');
+                }
+            });
+        }
+    });
+
+    // Demo: Show login page by default
+    showPage('loginPage');
+
+    // Demo: Quick navigation for testing
+    function demoLogin(type) {
+        if (type === 'user') {
+            showPage('userDashboard');
+            showUserSection('browse');
+        } else if (type === 'admin') {
+            showPage('adminDashboard');
+            showAdminSection('overview');
+        }
+    }
+
+    // Add demo buttons for testing (remove in production)
+    document.addEventListener('DOMContentLoaded', function() {
+        const loginCard = document.querySelector('#loginPage .auth-card');
+        if (loginCard) {
+            const demoDiv = document.createElement('div');
+            demoDiv.style.marginTop = '20px';
+            demoDiv.innerHTML = `
+                    <p style="color: var(--text-secondary); margin-bottom: 10px;">Demo Access:</p>
+                    <button type="button" class="btn btn-secondary" onclick="demoLogin('user')" style="margin-right: 10px;">User Demo</button>
+                    <button type="button" class="btn btn-secondary" onclick="demoLogin('admin')">Admin Demo</button>
+                `;
+            loginCard.appendChild(demoDiv);
+        }
+    });
+</script>
+</body>
+</html>
